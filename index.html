@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kuis Keluarga Miftahudin</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            sunny: '#FFD93D',
+            coral: '#FF6B6B',
+            mint: '#4ECDC4',
+            grape: '#9B5DE5',
+            skykid: '#45B7D1',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 50%, #FFF3B0 100%);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* 9:16 Smartphone Shell on Desktop */
+    .phone-shell {
+      box-shadow: 0 24px 60px -12px rgba(91, 33, 182, 0.25), 0 0 0 8px rgba(255, 255, 255, 0.75);
+    }
+
+    /* Playful 3D bubbly buttons */
+    .btn-bubbly {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+    .btn-bubbly:active {
+      transform: translateY(4px) scale(0.98);
+    }
+
+    /* Polaroid frame */
+    .polaroid {
+      background: #ffffff;
+      padding: 12px 12px 22px 12px;
+      border-radius: 24px;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.14);
+      transform: rotate(-1deg);
+      transition: transform 0.3s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    /* Animations */
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-floaty {
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85); }
+      70% { transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Confetti canvas overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(155, 93, 229, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-0 sm:p-4">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Centered Smartphone App Shell -->
+  <div class="phone-shell w-full max-w-md min-h-[100dvh] sm:min-h-[780px] sm:max-h-[860px] sm:rounded-[38px] bg-gradient-to-b from-white/95 via-sky-50/90 to-amber-50/95 flex flex-col relative overflow-hidden">
+
+    <!-- Decorative Floating Bubbles -->
+    <div class="absolute -top-10 -right-10 w-36 h-36 bg-yellow-300/30 rounded-full blur-xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -left-12 w-32 h-32 bg-pink-300/30 rounded-full blur-xl pointer-events-none"></div>
+    <div class="absolute bottom-10 -right-10 w-40 h-40 bg-teal-300/25 rounded-full blur-xl pointer-events-none"></div>
+
+    <!-- Top Header Bar -->
+    <header class="relative z-10 px-5 pt-4 pb-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 text-white flex items-center justify-center text-lg shadow-md">
+          🏡
+        </span>
+        <div>
+          <p class="font-display font-bold text-sm leading-tight text-purple-900">Keluarga Miftahudin</p>
+          <p class="text-[11px] font-bold text-pink-500 leading-none">Kuis Tebak Foto</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content Area -->
+    <main class="relative z-10 flex-1 overflow-y-auto px-5 pb-6 flex flex-col">
+
+      <!-- ================= 1. START SCREEN ================= -->
+      <section id="startScreen" class="flex-1 flex flex-col justify-center gap-5 py-2 animate-pop">
+        <div class="text-center space-y-2">
+          <div class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-br from-yellow-300 via-orange-300 to-pink-400 shadow-lg animate-floaty text-5xl border-4 border-white">
+            👨‍👩‍👧‍👦
+          </div>
+          <h1 class="font-display text-3xl font-bold text-purple-900 leading-tight drop-shadow-sm">
+            Kuis Keluarga<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500">
+              Miftahudin!
+            </span>
+          </h1>
+          <p class="text-sm font-bold text-slate-600 px-2">
+            Tebak 5 foto keluarga dengan benar. Setiap jawaban benar bernilai <span class="text-emerald-600 font-extrabold">20 poin</span>!
+          </p>
+        </div>
+
+        <!-- Name Input Card -->
+        <div class="bg-white/95 rounded-3xl p-5 shadow-md border-2 border-purple-100 space-y-3">
+          <label for="contestantName" class="block font-display font-bold text-purple-900 text-base">
+            Siapa namamu? 😊
+          </label>
+          <input
+            id="contestantName"
+            type="text"
+            placeholder="Tulis Nama Peserta..."
+            maxlength="30"
+            class="w-full px-4 py-3.5 rounded-2xl border-2 border-purple-200 bg-purple-50/40 text-purple-900 font-bold text-base placeholder-purple-300 focus:outline-none focus:border-purple-500 focus:bg-white transition"
+          />
+          <p id="nameError" class="hidden text-xs font-bold text-rose-500">
+            Yuk, isi namamu dulu sebelum mulai bermain!
+          </p>
+        </div>
+
+        <!-- Start Button -->
+        <button
+          id="startQuizBtn"
+          type="button"
+          class="btn-bubbly w-full py-4 rounded-3xl bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-500 text-white font-display font-bold text-xl shadow-[0_6px_0_#0f766e] hover:brightness-105 flex items-center justify-center gap-2"
+        >
+          <span>Mulai Kuis!</span>
+          <span class="text-2xl">🚀</span>
+        </button>
+      </section>
+
+      <!-- ================= 2. QUIZ SCREEN ================= -->
+      <section id="quizScreen" class="hidden flex-1 flex flex-col gap-4 py-1">
+        <!-- Contestant & Score Top Strip -->
+        <div class="flex items-center justify-between gap-2 bg-white/90 rounded-2xl px-3.5 py-2.5 shadow-sm border border-purple-100">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg">🧒</span>
+            <span id="hudPlayerName" class="font-display font-bold text-sm text-purple-900 truncate">Peserta</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 shrink-0">
+            <span class="text-sm">⭐</span>
+            <span class="font-display font-bold text-sm text-amber-800">Skor: <span id="hudScore">0</span></span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs font-bold text-purple-700 px-1">
+            <span id="progressLabel">Pertanyaan 1 dari 5</span>
+            <span id="progressPercent">20%</span>
+          </div>
+          <div class="w-full h-3.5 bg-purple-100 rounded-full overflow-hidden p-0.5 shadow-inner">
+            <div
+              id="progressBar"
+              class="h-full rounded-full bg-gradient-to-r from-pink-400 via-purple-500 to-sky-400 transition-all duration-500"
+              style="width: 20%;"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Question Prompt -->
+        <h2 class="font-display text-center text-xl font-bold text-purple-900">
+          Siapakah nama pada foto ini? 🤔
+        </h2>
+
+        <!-- Polaroid Photo Frame -->
+        <div class="polaroid mx-auto w-full max-w-[260px] animate-pop" id="polaroidFrame">
+          <div class="w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-100 flex items-center justify-center relative">
+            <img
+              id="questionImage"
+              src=""
+              alt="Foto Keluarga"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="pt-3 text-center">
+            <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-700">
+              📸 Keluarga Miftahudin
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 Multiple Choice Buttons -->
+        <div id="choicesContainer" class="flex flex-col gap-3 mt-1">
+          <!-- Buttons generated dynamically -->
+        </div>
+
+        <!-- Instant Feedback Banner + Next Button -->
+        <div id="feedbackArea" class="hidden rounded-2xl p-3.5 text-center space-y-2.5 animate-pop border-2">
+          <p id="feedbackMessage" class="font-display font-bold text-base"></p>
+          <button
+            id="nextQuestionBtn"
+            type="button"
+            class="btn-bubbly w-full py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-display font-bold text-base shadow-[0_4px_0_#6b21a8]"
+          >
+            Lanjut ➡️
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 3. FINAL RESULT SCREEN ================= -->
+      <section id="resultScreen" class="hidden flex-1 flex flex-col gap-4 py-2 animate-pop">
+        <div class="bg-white/95 rounded-3xl p-5 shadow-lg border-4 border-white text-center space-y-3 relative overflow-hidden">
+          <div class="text-5xl animate-floaty" id="resultEmoji">🏆</div>
+          <p class="font-display text-sm font-bold text-purple-600 uppercase tracking-wide">
+            Hasil Kuis <span id="resultPlayerName">Peserta</span>
+          </p>
+
+          <!-- Big Score Badge -->
+          <div class="inline-flex flex-col items-center justify-center w-28 h-28 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-400 border-4 border-white shadow-lg mx-auto">
+            <span class="text-xs font-bold text-amber-900 uppercase">Nilai</span>
+            <span id="resultScore" class="font-display text-4xl font-bold text-white drop-shadow">100</span>
+          </div>
+
+          <!-- Star Rating -->
+          <div id="resultStars" class="flex justify-center gap-1 text-2xl">
+            ⭐⭐⭐⭐⭐
+          </div>
+
+          <!-- Exact Indonesian Compliment / Motivation Message -->
+          <div id="resultMessageBox" class="rounded-2xl p-3.5 bg-purple-50 border-2 border-purple-100">
+            <p id="resultMessage" class="font-display font-bold text-base text-purple-900 leading-snug"></p>
+          </div>
+        </div>
+
+        <!-- Review List -->
+        <div class="bg-white/90 rounded-3xl p-4 shadow-sm border border-purple-100 space-y-2.5">
+          <h3 class="font-display font-bold text-sm text-purple-900 flex items-center gap-1.5">
+            <span>📋</span> Ringkasan Jawaban
+          </h3>
+          <div id="reviewList" class="space-y-2 max-h-52 overflow-y-auto pr-1">
+            <!-- Review items rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Play Again Button -->
+        <button
+          id="playAgainBtn"
+          type="button"
+          class="btn-bubbly w-full py-4 rounded-3xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white font-display font-bold text-lg shadow-[0_6px_0_#581c87] flex items-center justify-center gap-2 mt-auto"
+        >
+          <span>Main Lagi</span>
+          <span class="text-xl">🔄</span>
+        </button>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    const STORAGE_KEY = 'kuis_keluarga_miftahudin_photos_v3';
+
+    // Exact Indonesian messages required
+    const MESSAGES = {
+      perfect: 'Keren banget! Kamu memang kenal seluruh keluarga!',
+      high: 'Hebat! Hampir semua benar!',
+      mid: 'Bagus! Yuk kenalan lebih dekat lagi!',
+      low: 'Jangan sedih, coba lagi ya! Pasti bisa!'
+    };
+
+    function getDefaultPhotos() {
+      return [
+        { id: 'def-1', name: 'Deta Claudia Inverty', imageUrl: 'foto/10d956c72f7df4341d14680bfdf3d64a.jpg' },
+        { id: 'def-2', name: 'Cucu Susilawati', imageUrl: 'foto/12a196dcf1a9f491933dfa8b19219d6d.png' },
+        { id: 'def-3', name: 'Luqman Ari Prasojo', imageUrl: 'foto/23e33c4a19cbb1d7043d98d3756f22d4.png' },
+        { id: 'def-4', name: 'Yati Suharyati', imageUrl: 'foto/35f5b31432050b92bc4217b05c13735e.jpg' },
+        { id: 'def-5', name: 'Rifa Riandhani Ermansyah', imageUrl: 'foto/43f1a3e87bda48ba18bbd82ee9b5de0c.png' },
+        { id: 'def-6', name: 'Eko Hadi Nugroho', imageUrl: 'foto/48c8e480a1de1ffb24fc9e95580e98b2.png' },
+        { id: 'def-7', name: 'Rizki Maulana', imageUrl: 'foto/92c3a6e22609cf84ad30fd3288ce8ff9.png' },
+        { id: 'def-8', name: 'Rubiano Satyagraha', imageUrl: 'foto/147bd974f112a750b882f8e9a9e21dc2.png' },
+        { id: 'def-9', name: 'Aufha Fathurohman', imageUrl: 'foto/195c0277ae506fca5012dbfc5a28e392.png' },
+        { id: 'def-10', name: 'Siti Wulandari', imageUrl: 'foto/219c66c1e885a2f3c38131d2c07539ea.png' },
+        { id: 'def-11', name: 'Noor Lativana', imageUrl: 'foto/8d6fa8aab82b9ed3214a15de8c7af15c.png' },
+        { id: 'def-12', name: 'Budi Prianto', imageUrl: 'foto/13f151bfae883e389a065cf137e5cb2d.jpg' },
+        { id: 'def-13', name: 'Abqani Rafie', imageUrl: 'foto/82e4e74a5e87f4a62ed069042445afe8.png' },
+        { id: 'def-14', name: 'Hidayati Lituhayu Putra', imageUrl: 'foto/496fa5f4bb49291b04190932759ec7bc.png' },
+        { id: 'def-15', name: 'Uum Sumirah', imageUrl: 'foto/509c2e398277870ac3d17996466f820a.png' },
+        { id: 'def-16', name: 'Marino Razavi Rizani', imageUrl: 'foto/646eaaa1999264f1483458a55ad1e559.png' },
+        { id: 'def-17', name: 'Rahmat Fauzi', imageUrl: 'foto/777e1ebc5b750331e92c07da4b50717c.png' },
+        { id: 'def-18', name: 'Nala Hasna Kamila', imageUrl: 'foto/5391cdfe98af85afd47a409e71a01695.png' },
+        { id: 'def-19', name: 'Harry Putra Sarif', imageUrl: 'foto/6809df4902eda842c45a8aa15c0e8095.png' },
+        { id: 'def-20', name: 'Adeng', imageUrl: 'foto/7249b9d4fa00122907780e13704755eb.png' },
+        { id: 'def-21', name: 'Marlene Katarina', imageUrl: 'foto/23309c9c1e1ada72a18416bbdcf30040.png' },
+        { id: 'def-22', name: 'Sumpena', imageUrl: 'foto/265993c68021a098109d520e457680e2.jpg' },
+        { id: 'def-23', name: 'Kun Haryati', imageUrl: 'foto/444045b53fd40e64f160cf88b0f7aa0b.jpg' },
+        { id: 'def-24', name: 'Edwin Sujati', imageUrl: 'foto/7731183af4ff846dc5df7917fae81ca1.png' },
+        { id: 'def-25', name: 'Alden Abdurrahman Rifa', imageUrl: 'foto/53841030f026f1668b74ba94ec197ca4.png' },
+        { id: 'def-26', name: 'Lilis Siti Nurbaya', imageUrl: 'foto/85205285cd5c250eff3cde3ac3c3ed06.jpg' },
+        { id: 'def-27', name: 'Dwi Irna Karunia', imageUrl: 'foto/a09f639122755751650ba480a8d118a2.png' },
+        { id: 'def-28', name: 'Muhammad Malik Razavi', imageUrl: 'foto/a9dbdc7ec5c548b54cb18b37eaf326af.png' },
+        { id: 'def-29', name: 'Subda Wiria', imageUrl: 'foto/a786f4c1c420521fedea21007855f1ff.png' },
+        { id: 'def-30', name: 'Ananda Sujati', imageUrl: 'foto/b72e16f1c3e2fdd9b3a413b3a78d5878.png' },
+        { id: 'def-31', name: 'Onok Susanah', imageUrl: 'foto/bb4c497cacc599af07d1b0ab13ebea5a.png' },
+        { id: 'def-32', name: 'Keenar Hasna Adzkia', imageUrl: 'foto/bf3634dbbd4e1bc31b5c1d2317768a1a.png' },
+        { id: 'def-33', name: 'Laksminingsih Prawiraatmaja', imageUrl: 'foto/c43f722c8f5d3ca45c919855865fb558.png' },
+        { id: 'def-34', name: 'Narita Dien Akmalia', imageUrl: 'foto/c68b1bf8a1c82151798cbed099249ade.png' },
+        { id: 'def-35', name: 'Muhammad Arsha Razavi', imageUrl: 'foto/c87e4d2f2f996fba06d15827de089eb0.png' },
+        { id: 'def-36', name: 'Uka Sukaesih', imageUrl: 'foto/c97e15076139cf13064a95f73fdeb77b.png' },
+        { id: 'def-37', name: 'Hendi Rasidi', imageUrl: 'foto/c184bad5f5fcde8326de42b8b64f2255.png' },
+        { id: 'def-38', name: 'Raihan Radian Ilman', imageUrl: 'foto/c6217d7a5552bed1ca9d0bef0b0e6436.png' },
+        { id: 'def-39', name: 'Indra Heriadi Permana', imageUrl: 'foto/c8374fe2cdd9a04e7db54567ab64f796.png' },
+        { id: 'def-40', name: 'Ema Ira Irmayanti', imageUrl: 'foto/cdb7b0bc93ac828e42e287cea17dfadb.png' },
+        { id: 'def-41', name: 'Lili Royali', imageUrl: 'foto/ce8879886d5fdc0c7b19173afcfd3040.png' },
+        { id: 'def-42', name: 'Heni Nuraeni', imageUrl: 'foto/d9b0dfc83675ca9ae61ef67a2c78aed7.png' },
+        { id: 'def-43', name: 'Ana Marliana', imageUrl: 'foto/d6586bba5e8a360300f6dda59d3e0685.png' },
+        { id: 'def-44', name: 'Herbrani Adi Raharjo', imageUrl: 'foto/d3796799a2f9e4edfc216eba6e8e81d0.png' },
+        { id: 'def-45', name: 'Aliyah Fatimah Razavi', imageUrl: 'foto/daed7c5701637ff83fc5699324dd032c.png' },
+        { id: 'def-46', name: 'Marcelino Satyagraha', imageUrl: 'foto/db53c8cb31f90d7f6737145c2e0dd3fc.png' },
+        { id: 'def-47', name: 'Keyra Isnaini Diligenia', imageUrl: 'foto/de2853fe2aa3c5e751f4d44eaefe0d4a.png' },
+        { id: 'def-48', name: 'Rima Kosalin', imageUrl: 'foto/e00a018a1209760499b8be06d0504abf.jpg' },
+        { id: 'def-49', name: 'Dedeh Cahna', imageUrl: 'foto/e0a8d5aa1aae925ca96539cefa40a909.png' },
+        { id: 'def-50', name: 'Mohamad Zaki Alfarizi', imageUrl: 'foto/e6f6c68bd4f609a56daab0c25d7e92d7.png' },
+        { id: 'def-51', name: 'Usep Muhidin', imageUrl: 'foto/ed315a8dfd0dab3ff049d2cf10938886.jpg' },
+        { id: 'def-52', name: 'Hafizha Nuraini Haydinia', imageUrl: 'foto/ef3b6a39aec5a05d04742e9b441e7e16.png' },
+        { id: 'def-53', name: 'Daffin Maulana Ardhani', imageUrl: 'foto/f6641ef3260c425ea2b9a4837eb9b1c1.png' },
+        { id: 'def-54', name: 'Lina Astriana', imageUrl: 'foto/ff339582bab6249781226dc55d1c2ec1.png' }
+      ];
+    }
+
+    // State
+    let photos = [];
+    let playerName = '';
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answersLog = [];
+    let answeredCurrent = false;
+
+    // DOM Elements
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const contestantNameInput = document.getElementById('contestantName');
+    const nameError = document.getElementById('nameError');
+    const startQuizBtn = document.getElementById('startQuizBtn');
+    const hudPlayerName = document.getElementById('hudPlayerName');
+    const hudScore = document.getElementById('hudScore');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressBar = document.getElementById('progressBar');
+    const questionImage = document.getElementById('questionImage');
+    const polaroidFrame = document.getElementById('polaroidFrame');
+    const choicesContainer = document.getElementById('choicesContainer');
+    const feedbackArea = document.getElementById('feedbackArea');
+    const feedbackMessage = document.getElementById('feedbackMessage');
+    const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+    const resultEmoji = document.getElementById('resultEmoji');
+    const resultPlayerName = document.getElementById('resultPlayerName');
+    const resultScore = document.getElementById('resultScore');
+    const resultStars = document.getElementById('resultStars');
+    const resultMessage = document.getElementById('resultMessage');
+    const reviewList = document.getElementById('reviewList');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+
+    // Load photos (with safe fallback)
+    function loadPhotos() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length >= 3) {
+            photos = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage, using defaults.', e);
+      }
+      photos = getDefaultPhotos();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
+      } catch (e) {
+        console.warn('Could not write localStorage.', e);
+      }
+    }
+
+    // Fisher-Yates Shuffle
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Switch visible screen
+    function showScreen(screen) {
+      startScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      screen.classList.remove('hidden');
+    }
+
+    // Build 5 randomized questions with 3 choices each
+    function buildQuiz() {
+      const shuffledPool = shuffle(photos);
+      const total = Math.min(5, shuffledPool.length);
+      const selected = shuffledPool.slice(0, total);
+
+      quizQuestions = selected.map((person) => {
+        const distractors = shuffle(photos.filter((p) => p.id !== person.id)).slice(0, 2);
+        const options = shuffle([person.name, ...distractors.map((d) => d.name)]);
+        return {
+          person,
+          options
+        };
+      });
+    }
+
+    // Render current question
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = quizQuestions[currentIndex];
+      const total = quizQuestions.length;
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+
+      hudPlayerName.textContent = playerName;
+      hudScore.textContent = score;
+      progressLabel.textContent = `Pertanyaan ${currentIndex + 1} dari ${total}`;
+      progressPercent.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+
+      // Photo with fallback placeholder
+      const fallbackUrl = `https://placehold.co/400x400/E9D5FF/6B21A8?text=${encodeURIComponent(q.person.name.split(' ')[0])}`;
+      questionImage.onerror = () => {
+        questionImage.onerror = null;
+        questionImage.src = fallbackUrl;
+      };
+      questionImage.src = q.person.imageUrl;
+
+      // Re-trigger pop animation on polaroid
+      polaroidFrame.classList.remove('animate-pop');
+      void polaroidFrame.offsetWidth;
+      polaroidFrame.classList.add('animate-pop');
+
+      // Reset feedback
+      feedbackArea.classList.add('hidden');
+      feedbackArea.className = 'hidden rounded-2xl p-3.5 text-center space-y-2.5 animate-pop border-2';
+
+      // Build 3 choice buttons
+      choicesContainer.innerHTML = '';
+      const labels = ['A', 'B', 'C'];
+      q.options.forEach((optName, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-bubbly w-full px-4 py-3.5 rounded-2xl bg-white border-2 border-purple-200 text-purple-900 font-display font-bold text-base shadow-[0_4px_0_#d8b4fe] hover:border-purple-400 hover:bg-purple-50/60 flex items-center gap-3 text-left transition';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-sm font-bold shrink-0">${labels[idx]}</span>
+          <span class="truncate">${optName}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(optName, btn));
+        choicesContainer.appendChild(btn);
+      });
+    }
+
+    // Handle answer selection
+    function handleAnswer(selectedName, clickedBtn) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = quizQuestions[currentIndex];
+      const isCorrect = selectedName === q.person.name;
+      const allButtons = choicesContainer.querySelectorAll('button');
+
+      allButtons.forEach((btn) => {
+        btn.disabled = true;
+        const btnText = btn.querySelector('span:last-child').textContent;
+        if (btnText === q.person.name) {
+          btn.className = 'w-full px-4 py-3.5 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-emerald-900 font-display font-bold text-base shadow-[0_4px_0_#10b981] flex items-center gap-3 text-left';
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.className = 'w-full px-4 py-3.5 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-900 font-display font-bold text-base shadow-[0_4px_0_#f43f5e] flex items-center gap-3 text-left animate-shake';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      if (isCorrect) {
+        score += 20;
+        hudScore.textContent = score;
+        feedbackMessage.textContent = `🎉 Benar! Ini adalah ${q.person.name}! (+20 poin)`;
+        feedbackArea.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+      } else {
+        feedbackMessage.textContent = `😅 Kurang tepat! Jawaban yang benar adalah ${q.person.name}.`;
+        feedbackArea.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
+      }
+
+      answersLog.push({
+        name: q.person.name,
+        chosen: selectedName,
+        isCorrect,
+        imageUrl: q.person.imageUrl
+      });
+
+      nextQuestionBtn.textContent =
+        currentIndex + 1 >= quizQuestions.length ? 'Lihat Hasil 🏆' : 'Lanjut ➡️';
+      feedbackArea.classList.remove('hidden');
+    }
+
+    // Show final result screen
+    function showResults() {
+      showScreen(resultScreen);
+      resultPlayerName.textContent = playerName;
+      resultScore.textContent = score;
+
+      if (score === 100) {
+        resultEmoji.textContent = '🏆';
+        resultStars.textContent = '⭐⭐⭐⭐⭐';
+        resultMessage.textContent = MESSAGES.perfect;
+        launchConfetti();
+      } else if (score >= 80) {
+        resultEmoji.textContent = '🎉';
+        resultStars.textContent = '⭐⭐⭐⭐';
+        resultMessage.textContent = MESSAGES.high;
+        launchConfetti();
+      } else if (score >= 60) {
+        resultEmoji.textContent = '😊';
+        resultStars.textContent = '⭐⭐⭐';
+        resultMessage.textContent = MESSAGES.mid;
+      } else {
+        resultEmoji.textContent = '💪';
+        resultStars.textContent = '⭐⭐';
+        resultMessage.textContent = MESSAGES.low;
+      }
+
+      reviewList.innerHTML = '';
+      answersLog.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 p-2.5 rounded-2xl border ${
+          item.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-display font-bold text-xs text-slate-500 w-5 shrink-0">${idx + 1}.</span>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-sm text-slate-800 truncate">${item.name}</p>
+              ${item.isCorrect ? '' : `<p class="text-[11px] font-bold text-rose-600 truncate">Jawabanmu: ${item.chosen}</p>`}
+            </div>
+          </div>
+          <span class="text-lg shrink-0">${item.isCorrect ? '✅' : '❌'}</span>
+        `;
+        reviewList.appendChild(row);
+      });
+    }
+
+    // Simple confetti animation
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FFD93D', '#FF6B6B', '#4ECDC4', '#9B5DE5', '#45B7D1', '#F472B6'];
+      const particles = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        size: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 2 + Math.random() * 4,
+        speedX: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 140) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    // Event Listeners
+    startQuizBtn.addEventListener('click', () => {
+      const name = contestantNameInput.value.trim();
+      if (!name) {
+        nameError.classList.remove('hidden');
+        contestantNameInput.focus();
+        return;
+      }
+      nameError.classList.add('hidden');
+      playerName = name;
+      score = 0;
+      currentIndex = 0;
+      answersLog = [];
+      buildQuiz();
+      showScreen(quizScreen);
+      renderQuestion();
+    });
+
+    contestantNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        startQuizBtn.click();
+      }
+    });
+
+    nextQuestionBtn.addEventListener('click', () => {
+      currentIndex++;
+      if (currentIndex >= quizQuestions.length) {
+        showResults();
+      } else {
+        renderQuestion();
+      }
+    });
+
+    playAgainBtn.addEventListener('click', () => {
+      showScreen(startScreen);
+    });
+
+    // Init
+    loadPhotos();
+  </script>
+</body>
+</html>
