@@ -321,13 +321,13 @@
       mid: 'Bagus! Yuk kenalan lebih dekat lagi!',
       low: 'Jangan sedih, coba lagi ya! Pasti bisa!'
     };
-
+    // Function getDefaultPhotos: returns the default list of family member photos
     function getDefaultPhotos() {
       return [
-        { id: 'def-1', name: 'Deta Claudia Inverty', imageUrl: 'foto/10d956c72f7df4341d14680bfdf3d64a.jpg' },
+        { id: 'def-1', name: 'Deta Claudia Inverty', imageUrl: 'foto/10d956c72f7df4341d14680bfdf3d64a.png' },
         { id: 'def-2', name: 'Cucu Susilawati', imageUrl: 'foto/12a196dcf1a9f491933dfa8b19219d6d.png' },
         { id: 'def-3', name: 'Luqman Ari Prasojo', imageUrl: 'foto/23e33c4a19cbb1d7043d98d3756f22d4.png' },
-        { id: 'def-4', name: 'Yati Suharyati', imageUrl: 'foto/35f5b31432050b92bc4217b05c13735e.jpg' },
+        { id: 'def-4', name: 'Yati Suharyati', imageUrl: 'foto/35f5b31432050b92bc4217b05c13735e.png' },
         { id: 'def-5', name: 'Rifa Riandhani Ermansyah', imageUrl: 'foto/43f1a3e87bda48ba18bbd82ee9b5de0c.png' },
         { id: 'def-6', name: 'Eko Hadi Nugroho', imageUrl: 'foto/48c8e480a1de1ffb24fc9e95580e98b2.png' },
         { id: 'def-7', name: 'Rizki Maulana', imageUrl: 'foto/92c3a6e22609cf84ad30fd3288ce8ff9.png' },
@@ -335,7 +335,7 @@
         { id: 'def-9', name: 'Aufha Fathurohman', imageUrl: 'foto/195c0277ae506fca5012dbfc5a28e392.png' },
         { id: 'def-10', name: 'Siti Wulandari', imageUrl: 'foto/219c66c1e885a2f3c38131d2c07539ea.png' },
         { id: 'def-11', name: 'Noor Lativana', imageUrl: 'foto/8d6fa8aab82b9ed3214a15de8c7af15c.png' },
-        { id: 'def-12', name: 'Budi Prianto', imageUrl: 'foto/13f151bfae883e389a065cf137e5cb2d.jpg' },
+        { id: 'def-12', name: 'Budi Prianto', imageUrl: 'foto/13f151bfae883e389a065cf137e5cb2d.png' },
         { id: 'def-13', name: 'Abqani Rafie', imageUrl: 'foto/82e4e74a5e87f4a62ed069042445afe8.png' },
         { id: 'def-14', name: 'Hidayati Lituhayu Putra', imageUrl: 'foto/496fa5f4bb49291b04190932759ec7bc.png' },
         { id: 'def-15', name: 'Uum Sumirah', imageUrl: 'foto/509c2e398277870ac3d17996466f820a.png' },
@@ -345,11 +345,11 @@
         { id: 'def-19', name: 'Harry Putra Sarif', imageUrl: 'foto/6809df4902eda842c45a8aa15c0e8095.png' },
         { id: 'def-20', name: 'Adeng', imageUrl: 'foto/7249b9d4fa00122907780e13704755eb.png' },
         { id: 'def-21', name: 'Marlene Katarina', imageUrl: 'foto/23309c9c1e1ada72a18416bbdcf30040.png' },
-        { id: 'def-22', name: 'Sumpena', imageUrl: 'foto/265993c68021a098109d520e457680e2.jpg' },
-        { id: 'def-23', name: 'Kun Haryati', imageUrl: 'foto/444045b53fd40e64f160cf88b0f7aa0b.jpg' },
+        { id: 'def-22', name: 'Sumpena', imageUrl: 'foto/265993c68021a098109d520e457680e2.png' },
+        { id: 'def-23', name: 'Kun Haryati', imageUrl: 'foto/444045b53fd40e64f160cf88b0f7aa0b.png' },
         { id: 'def-24', name: 'Edwin Sujati', imageUrl: 'foto/7731183af4ff846dc5df7917fae81ca1.png' },
         { id: 'def-25', name: 'Alden Abdurrahman Rifa', imageUrl: 'foto/53841030f026f1668b74ba94ec197ca4.png' },
-        { id: 'def-26', name: 'Lilis Siti Nurbaya', imageUrl: 'foto/85205285cd5c250eff3cde3ac3c3ed06.jpg' },
+        { id: 'def-26', name: 'Lilis Siti Nurbaya', imageUrl: 'foto/85205285cd5c250eff3cde3ac3c3ed06.png' },
         { id: 'def-27', name: 'Dwi Irna Karunia', imageUrl: 'foto/a09f639122755751650ba480a8d118a2.png' },
         { id: 'def-28', name: 'Muhammad Malik Razavi', imageUrl: 'foto/a9dbdc7ec5c548b54cb18b37eaf326af.png' },
         { id: 'def-29', name: 'Subda Wiria', imageUrl: 'foto/a786f4c1c420521fedea21007855f1ff.png' },
@@ -371,13 +371,34 @@
         { id: 'def-45', name: 'Aliyah Fatimah Razavi', imageUrl: 'foto/daed7c5701637ff83fc5699324dd032c.png' },
         { id: 'def-46', name: 'Marcelino Satyagraha', imageUrl: 'foto/db53c8cb31f90d7f6737145c2e0dd3fc.png' },
         { id: 'def-47', name: 'Keyra Isnaini Diligenia', imageUrl: 'foto/de2853fe2aa3c5e751f4d44eaefe0d4a.png' },
-        { id: 'def-48', name: 'Rima Kosalin', imageUrl: 'foto/e00a018a1209760499b8be06d0504abf.jpg' },
+        { id: 'def-48', name: 'Rima Kosalin', imageUrl: 'foto/e00a018a1209760499b8be06d0504abf.png' },
         { id: 'def-49', name: 'Dedeh Cahna', imageUrl: 'foto/e0a8d5aa1aae925ca96539cefa40a909.png' },
         { id: 'def-50', name: 'Mohamad Zaki Alfarizi', imageUrl: 'foto/e6f6c68bd4f609a56daab0c25d7e92d7.png' },
-        { id: 'def-51', name: 'Usep Muhidin', imageUrl: 'foto/ed315a8dfd0dab3ff049d2cf10938886.jpg' },
+        { id: 'def-51', name: 'Usep Muhidin', imageUrl: 'foto/ed315a8dfd0dab3ff049d2cf10938886.png' },
         { id: 'def-52', name: 'Hafizha Nuraini Haydinia', imageUrl: 'foto/ef3b6a39aec5a05d04742e9b441e7e16.png' },
         { id: 'def-53', name: 'Daffin Maulana Ardhani', imageUrl: 'foto/f6641ef3260c425ea2b9a4837eb9b1c1.png' },
-        { id: 'def-54', name: 'Lina Astriana', imageUrl: 'foto/ff339582bab6249781226dc55d1c2ec1.png' }
+        { id: 'def-54', name: 'Lina Astriana', imageUrl: 'foto/ff339582bab6249781226dc55d1c2ec1.png' },
+        { id: 'def-55', name: 'Tituy Turaeni', imageUrl: 'foto/1ba14ca88aae3de0a5dd4433e812bf98.png' },
+        { id: 'def-56', name: 'Nabila Alisya Ravania', imageUrl: 'foto/02f9c139b5ee2cf19e18559afba47814.png' },
+        { id: 'def-57', name: 'Asep Lukman', imageUrl: 'foto/03ccdf8a21c8cd987a5b6481b4269f5b.png' },
+        { id: 'def-58', name: 'Ida Lesmana Farida', imageUrl: 'foto/03fdf99c19f75dfd8efe9e20a0a6c51a.png' },
+        { id: 'def-59', name: 'Hari Hartadi', imageUrl: 'foto/3bf73215c98b77b22e844b1dac51fb27.png' },
+        { id: 'def-60', name: 'Aldi Bestary Situngkir', imageUrl: 'foto/3c9452bae28096d18aecd4003629aea1.png' },
+        { id: 'def-61', name: 'Noor Azizanti', imageUrl: 'foto/3e3fe206632a45e12d2f809b8346859a.png' },
+        { id: 'def-62', name: 'Kirana Putri Zahra', imageUrl: 'foto/4a6c1bb4bfc8a57cc6aa65f6bd8a2834.png' },
+        { id: 'def-63', name: 'Emeraldo Satyagraha', imageUrl: 'foto/4a54d7692842bfc8bbf2a648c2b7a5f9.png' },
+        { id: 'def-64', name: 'Tommy Fauzan', imageUrl: 'foto/4b511e57ed0da33f468ae089d3b7bd24.png' },
+	{ id: 'def-65', name: 'Pelangi Primsa Situngkir', imageUrl: 'foto/5b10652f6c4af1b3d0e83d27c3d4f41d.png' },
+        { id: 'def-66', name: 'Ii Rianti', imageUrl: 'foto/5cd5d9b442612034022257b85d14eaf8.png' },
+        { id: 'def-67', name: 'Katlea Fatimah Razavi', imageUrl: 'foto/6a1f02e4e3adac14ea4379a774872b4f.png' },
+        { id: 'def-68', name: 'Ulun Sunangsih', imageUrl: 'foto/6ef5b4854bb5ed99cd9716fbce71c2a8.png' },
+        { id: 'def-69', name: 'Udara Arauna Situngkir', imageUrl: 'foto/7a36ceb8eac69db4a8823f9f0f84b02f.png' },
+        { id: 'def-70', name: 'Elli Daliah Sari', imageUrl: 'foto/7bcec20db7307775ad99e2c69e4616f1.png' },
+        { id: 'def-71', name: 'Azzahra Fatimah Razavi', imageUrl: 'foto/7e68e37a89ce1a86d2603001b23954b8.png' },
+        { id: 'def-72', name: 'Noor Viani', imageUrl: 'foto/7ff59859bc279a1ca3ce4a8aeb457c57.png' },
+        { id: 'def-73', name: 'Muhammad Raafi', imageUrl: 'foto/9fc5a1c8505a1bd049dc3bd0bf3fcb1f.png' },
+        { id: 'def-74', name: 'Kamil Syamsidi', imageUrl: 'foto/9e39f83f9d8a80c3b32747e45c7e9194.png' },
+        { id: 'def-75', name: 'Mohamad Ihsan Sandika', imageUrl: 'foto/0df4ec3e1903b4262dcf731889986345.png' }
       ];
     }
 
